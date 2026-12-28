@@ -40,7 +40,7 @@ class User < ApplicationRecord
     @aronnax_oauth_client ||= OAuth2::Client.new(
       Rails.application.credentials.dig(:aronnax, :app_id),
       Rails.application.credentials.dig(:aronnax, :app_secret),
-      site: Rails.application.credentials.dig(:aronnax, :site)
+      site: ENV.fetch("ARONNAX_SITE") { Rails.application.credentials.dig(:aronnax, :site) }
     )
   end
 
