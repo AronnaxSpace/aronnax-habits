@@ -108,4 +108,4 @@ in [CLAUDE.md](CLAUDE.md).
 ## Deployment
 
 Deployed with Capistrano (`bin/cap production deploy`) to the shared VPS (Passenger + rbenv).
-A Docker Compose flow (`bin/docker-deploy` in aronnax-dev) runs the same VPS as containers instead. It builds the production stage of this repo's multi-stage `Dockerfile`.
+A Docker Compose flow (`bin/docker-deploy` in aronnax-dev) runs the app in containers on a separate VPS instead. It builds the production stage of this repo's multi-stage `Dockerfile`.

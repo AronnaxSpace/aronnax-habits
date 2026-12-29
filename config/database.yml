@@ -21,7 +21,6 @@ default: &default
   # Overrides for the Docker stack (aronnax-dev/docs/DOCKER.md). When unset they render empty (nil),
   # which keeps the native setup: Unix socket + peer auth as the OS user (production: `deploy`).
   host: <%= ENV["DB_HOST"] %>
-  port: <%= ENV["DB_PORT"] %>
   username: <%= ENV["DB_USERNAME"] %>
   password: <%= ENV["DB_PASSWORD"] %>
 
@@ -87,4 +86,3 @@ test:
 production:
   <<: *default
   database: aronnax_habits_production
-  username: <%= ENV.fetch("DB_USERNAME", "deploy") %>

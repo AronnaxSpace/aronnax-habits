@@ -120,7 +120,7 @@ both (`docker compose up` there): `habits-web`, plus the dev-only `habits-setup`
 - The container wiring comes from env vars that **override** the native defaults and do nothing when
   unset, so the native/Capistrano flow is unchanged. Keep new connection settings env-overridable the
   same way:
-  - `DB_HOST` / `DB_PORT` / `DB_USERNAME` / `DB_PASSWORD` in `config/database.yml`
+  - `DB_HOST` / `DB_USERNAME` / `DB_PASSWORD` in `config/database.yml`
   - `ARONNAX_SITE`, the SSO `site`, in `config/initializers/devise.rb` and `User.aronnax_oauth_client` (keep the two in step)
   - `WEB_CONSOLE_PERMISSIONS` in `config/environments/development.rb`
 - In Docker dev, `ARONNAX_SITE` is `http://core.localhost:3050`, core's network alias. The browser
