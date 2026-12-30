@@ -60,6 +60,12 @@ bin/dev
 This starts the Rails server plus the JS and CSS watchers (see `Procfile.dev`).
 The app is then available at http://localhost:3052.
 
+### Running with Docker
+
+Alternatively, run the whole ecosystem in containers, with no local Ruby, Node, PostgreSQL or Redis:
+`docker compose up` in a sibling checkout of aronnax-dev. This app is then at http://localhost:3052,
+with SSO already wired to the containerized core. See [aronnax-dev](https://github.com/AronnaxSpace/aronnax-dev) `docs/DOCKER.md`.
+
 ## Testing
 
 ```bash
@@ -101,5 +107,5 @@ in [CLAUDE.md](CLAUDE.md).
 
 ## Deployment
 
-Deployed with Capistrano (`bin/cap production deploy`) to the shared VPS (Passenger + rbenv). A
-`Dockerfile` is also included.
+Deployed with Capistrano (`bin/cap production deploy`) to the shared VPS (Passenger + rbenv).
+A Docker Compose flow (`bin/docker-deploy` in aronnax-dev) runs the app in containers on a separate VPS instead. It builds the production stage of this repo's multi-stage `Dockerfile`.

@@ -41,6 +41,8 @@
 
 # Ignore development files
 /.devcontainer
+/.ruby-lsp
+/coverage
 
 # Ignore Docker-related files
 /.dockerignore

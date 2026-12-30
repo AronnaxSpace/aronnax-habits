@@ -274,11 +274,13 @@ Devise.setup do |config|
   # ==> OmniAuth
   require Rails.root.join("lib/omniauth/strategies/aronnax")
 
+  # ARONNAX_SITE (env) overrides credentials' aronnax.site. The Docker dev stack sets it to core's
+  # in-network URL, see aronnax-dev/docs/DOCKER.md. Keep User.aronnax_oauth_client in step.
   config.omniauth :aronnax,
     Rails.application.credentials.dig(:aronnax, :app_id),
     Rails.application.credentials.dig(:aronnax, :app_secret),
     scope: "read",
-    client_options: { site: Rails.application.credentials.dig(:aronnax, :site) }
+    client_options: { site: ENV.fetch("ARONNAX_SITE") { Rails.application.credentials.dig(:aronnax, :site) } }
 
   # ==> Warden configuration
   # If you want to use other strategies, that are not supported by Devise, or

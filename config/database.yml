@@ -18,6 +18,11 @@ default: &default
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # Overrides for the Docker stack (aronnax-dev/docs/DOCKER.md). When unset they render empty (nil),
+  # which keeps the native setup: Unix socket + peer auth as the OS user (production: `deploy`).
+  host: <%= ENV["DB_HOST"] %>
+  username: <%= ENV["DB_USERNAME"] %>
+  password: <%= ENV["DB_PASSWORD"] %>
 
 
 development:
@@ -81,4 +86,3 @@ test:
 production:
   <<: *default
   database: aronnax_habits_production
-  username: deploy
