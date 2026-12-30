@@ -6,7 +6,7 @@ English and Ukrainian localization.
 
 ## Tech Stack
 
-- **Ruby** 4.0.10 / **Rails** 8.1
+- **Ruby** 4.1.0 / **Rails** 8.1
 - **PostgreSQL** (UUID primary keys, `pgcrypto` extension)
 - **Devise** + **OmniAuth** — sign-in is SSO-only through the Aronnax identity provider
   ([aronnax-core](https://github.com/AronnaxSpace/aronnax-core))
@@ -30,8 +30,8 @@ English and Ukrainian localization.
 
 ### Prerequisites
 
-- Ruby 4.0.10 (see `.ruby-version`)
-- Node 24.21.0 (see `.node-version`) and Yarn
+- Ruby 4.1.0 (see `.ruby-version`)
+- Node 26.15.1 (see `.node-version`) and Yarn
 - PostgreSQL (no Redis needed — this app has no background worker)
 - The per-environment credentials key (`config/credentials/<env>.key`, gitignored)
 - A running Aronnax SSO provider for sign-in to work in development — this app has no local password
